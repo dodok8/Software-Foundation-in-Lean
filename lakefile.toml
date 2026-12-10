@@ -1,0 +1,10 @@
+name = "Software-foundation"
+version = "0.1.0"
+defaultTargets = ["software-foundation"]
+
+[[lean_lib]]
+name = "SoftwareFoundation"
+
+[[lean_exe]]
+name = "software-foundation"
+root = "Main"
