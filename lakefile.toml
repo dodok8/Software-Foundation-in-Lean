@@ -1,9 +1,11 @@
 name = "Software-foundation"
 version = "0.1.0"
-defaultTargets = ["software-foundation"]
+defaultTargets = ["SoftwareFoundation"]
 
 [[lean_lib]]
 name = "SoftwareFoundation"
+# 루트 모듈과 SoftwareFoundation/ 아래 모든 .lean 파일을 자동으로 빌드 대상에 포함한다.
+globs = ["SoftwareFoundation", "SoftwareFoundation.+"]
 
 [[lean_exe]]
 name = "software-foundation"
