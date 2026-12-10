@@ -121,22 +121,24 @@ def invert (x : bw) : bw :=
 /-! #### Exercise: 1 star, standard (nandb) -/
 
 def nandb (b1 : Bool) (b2 : Bool) : Bool :=
-  sorry
+  match b1 with
+  | true => !b2
+  | false => true
 
-example : nandb true false = true := by sorry   -- test_nandb1
-example : nandb false false = true := by sorry  -- test_nandb2
-example : nandb false true = true := by sorry   -- test_nandb3
-example : nandb true true = false := by sorry   -- test_nandb4
+example : nandb true false = true := by rfl   -- test_nandb1
+example : nandb false false = true := by rfl  -- test_nandb2
+example : nandb false true = true := by rfl   -- test_nandb3
+example : nandb true true = false := by rfl   -- test_nandb4
 
 /-! #### Exercise: 1 star, standard (andb3) -/
 
 def andb3 (b1 : Bool) (b2 : Bool) (b3 : Bool) : Bool :=
-  sorry
+  andb b1 (andb b2 b3)
 
-example : andb3 true true true = true := by sorry    -- test_andb31
-example : andb3 false true true = false := by sorry  -- test_andb32
-example : andb3 true false true = false := by sorry  -- test_andb33
-example : andb3 true true false = false := by sorry  -- test_andb34
+example : andb3 true true true = true := by rfl    -- test_andb31
+example : andb3 false true true = false := by rfl  -- test_andb32
+example : andb3 true false true = false := by rfl  -- test_andb33
+example : andb3 true true false = false := by rfl  -- test_andb34
 
 /-! ### Types -/
 
@@ -292,10 +294,12 @@ def exp (base power : Nat) : Nat :=
 /-! #### Exercise: 1 star, standard (factorial) -/
 
 def factorial (n : Nat) : Nat :=
-  sorry
+  match n with
+  | .zero => .succ .zero
+  | n' + 1 => n * factorial n'
 
-example : factorial 3 = 6 := by sorry        -- test_factorial1
-example : factorial 5 = 10 * 12 := by sorry  -- test_factorial2
+example : factorial 3 = 6 := by rfl        -- test_factorial1
+example : factorial 5 = 10 * 12 := by rfl  -- test_factorial2
 
 /-! `Notation "x + y" := (plus x y)` 등: Lean의 `+`, `-`, `*`는 이미 `Nat.add`, `Nat.sub`,
 `Nat.mul`에 연결되어 있다.
@@ -337,13 +341,14 @@ example : (4 <=? 2) = false := by rfl  -- test_leb3'
 /-! #### Exercise: 1 star, standard (ltb) -/
 
 def ltb (n m : Nat) : Bool :=
-  sorry
+  if eqb n m  then false
+  else leb n m
 
 infix:55 " <? " => ltb
 
-example : ltb 2 2 = false := by sorry  -- test_ltb1
-example : ltb 2 4 = true := by sorry   -- test_ltb2
-example : ltb 4 2 = false := by sorry  -- test_ltb3
+example : ltb 2 2 = false := by rfl  -- test_ltb1
+example : ltb 2 4 = true := by rfl   -- test_ltb2
+example : ltb 4 2 = false := by rfl  -- test_ltb3
 
 /-! ## Proof by Simplification -/
 
