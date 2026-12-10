@@ -393,7 +393,10 @@ theorem plus_id_example : ∀ n m : Nat,
 
 theorem plus_id_exercise : ∀ n m o : Nat,
     n = m → m = o → n + m = m + o := by
-  sorry
+  intro n m o
+  intro H1
+  intro H2
+  rw [H1, H2]
 
 -- 책의 `mult_n_O : 0 = n * 0`, `mult_n_Sm : n * m + n = n * S m`에 해당한다.
 -- Lean 쪽은 등식 방향이 반대라서 `rewrite <-` 대신 `rw [...]`(정방향)로 쓴다.
@@ -410,7 +413,10 @@ theorem mult_n_0_m_0 : ∀ p q : Nat,
 
 theorem mult_n_1 : ∀ p : Nat,
     p * 1 = p := by
-  sorry
+  intros p
+  rw [Nat.mul_succ]
+  rw [Nat.mul_zero]
+  rw [Nat.zero_add]
 
 /-! ## Proof by Case Analysis -/
 
@@ -479,8 +485,15 @@ theorem andb3_exchange :
 /-! #### Exercise: 2 stars, standard (andb_true_elim2) -/
 
 theorem andb_true_elim2 : ∀ b c : Bool,
-    andb b c = true → c = true := by
-  sorry
+    andb b c = true → c = true := by -- 가정에 무엇이 있는지 보자.
+  intro b c H
+  cases c -- false | true 라 false 부터 나온다.
+  rw [←H] -- false = true는 증명할 수 없기에, 가설 H : andb b false = true를 역방향으로 써서. andb b false 가 false인가 라는 문제로 바꾼다.
+  cases b -- 이제 b의 경우를 따진다.
+  · rfl
+  · rfl
+  rfl -- true = true → rfl로 보이면 됨.
+
 
 -- `intros [|n]` ≈ `rintro (_ | n)`: 도입하면서 바로 경우를 나눈다.
 theorem plus_1_neq_0' : ∀ n : Nat,
@@ -502,7 +515,9 @@ theorem andb_commutative'' :
 
 theorem zero_nbeq_plus_1 : ∀ n : Nat,
     0 =? (n + 1) = false := by
-  sorry
+  rintro (_ | n)
+  · rfl
+  · rfl
 
 /-! ### More on Notation (Optional)
 
