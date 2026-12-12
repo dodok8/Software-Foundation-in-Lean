@@ -557,7 +557,17 @@ theorem identity_fn_applied_twice :
 `identity_fn_applied_twice`와 비슷하지만 가정을 `f x = negb x`로 바꾼
 정리 `negation_fn_applied_twice`를 직접 서술하고 증명하자. -/
 
--- FILL IN HERE
+theorem negation_fn_applied_twice :
+    ∀ (f : Bool → Bool),
+    (∀ (x : Bool), f x = negb x) →
+    ∀ (b : Bool), f (f b) = b := by
+  intros f H b
+  rw [H]
+  rw [H]
+  cases b
+  · rfl
+  · rfl
+
 
 /-! #### Exercise: 3 stars, standard, optional (andb_eq_orb) -/
 
