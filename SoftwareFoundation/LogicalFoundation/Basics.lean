@@ -548,7 +548,9 @@ theorem identity_fn_applied_twice :
     ∀ (f : Bool → Bool),
     (∀ (x : Bool), f x = x) →
     ∀ (b : Bool), f (f b) = b := by
-  sorry
+  intros f H b
+  rw [H]
+  rw [H]
 
 /-! #### Exercise: 1 star, standard (negation_fn_applied_twice)
 
